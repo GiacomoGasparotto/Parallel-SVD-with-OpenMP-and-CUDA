@@ -19,15 +19,11 @@ Both implementations utilize **Column-Major Order** to ensure cache alignment (C
 * **SIMD vectorization:** Exploits vectorization for dot products and rotations (`#pragma omp simd`).
 * **Dynamic scheduling:** Handles workload imbalance between orthogonal and non-orthogonal column pairs.
 
-![CPU Optimization]``(img/openmp_code.png)``
-
 ### GPU (CUDA on Jetson Nano)
 * **Host-Device Hybrid Model:** CPU handles Round-Robin synchronization to avoid global barrier deadlocks on the GPU.
 * **Memory Coalescing:** Threads access contiguous memory addresses, achieving ~40% of theoretical peak bandwidth.
 * **Shared Memory Tiling:** Active columns are pre-loaded into L1 Cache (Shared Memory) to hide DRAM latency.
 * **Binary Tree Reduction:** Performs log-time parallel reduction in Shared Memory for dot products.
-
-![CUDA Architecture]``(img/cuda_architecture.png)``
 
 ---
 
@@ -35,5 +31,3 @@ Both implementations utilize **Column-Major Order** to ensure cache alignment (C
 
 * **Accuracy:** Relative error is negligible compared to the LAPACK baseline.
 * **Scalability:** OpenMP scales linearly up to 4 threads (M2 Performance Cores). CUDA effectively hides latency on larger matrices ($2048 \times 1024$), where computation dominates over PCIe transfer time.
-
-![Benchmarks]``(img/benchmark_results.png)``
